@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Simple Calculator - Dreamers Engineers</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image: url('3.jpeg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+    h1 {
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    .calculator {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      width: 300px;
+    }
+    input.calc-display {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      text-align: right;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .grid button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #00eaff;
+      color: black;
+      transition: 0.3s;
+    }
+    .grid button:hover {
+      background: #0088ff;
+      color: white;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      transform: scale(1.1);
+      background: #00eaff;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple Calculator</h1>
+  <div class="calculator">
+    <input type="text" id="simpleDisplay" class="calc-display" readonly>
+    <div class="grid" id="simpleGrid"></div>
+  </div>
+
+  <a href="index.html" class="back-btn">⬅ Go Back</a>
+
+  <script>
+    const simpleButtons = ["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+","C"];
+    const simpleGrid = document.getElementById('simpleGrid');
+    const simpleDisplay = document.getElementById('simpleDisplay');
+    let simpleInput = "";
+
+    simpleButtons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.textContent = b;
+      btn.onclick = () => {
+        if (b === "=") {
+          try { simpleInput = eval(simpleInput).toString(); }
+          catch { simpleInput = "Error"; }
+        } else if (b === "C") {
+          simpleInput = "";
+        } else {
+          simpleInput += b;
+        }
+        simpleDisplay.value = simpleInput;
+      };
+      simpleGrid.appendChild(btn);
+    });
+  </script>
+
+</body>
+</html>

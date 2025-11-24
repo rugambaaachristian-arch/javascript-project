@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Scientific Calculator - Dreamers Engineers</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image: url('6.jpeg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+    h1 {
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    .calculator {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      width: 320px;
+    }
+    input.calc-display {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      text-align: right;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .grid button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #00eaff;
+      color: black;
+      transition: 0.3s;
+    }
+    .grid button:hover {
+      background: #0088ff;
+      color: white;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      transform: scale(1.1);
+      background: #00eaff;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Scientific Calculator</h1>
+  <div class="calculator">
+    <input type="text" id="sciDisplay" class="calc-display" readonly>
+    <div class="grid" id="sciGrid"></div>
+  </div>
+
+  <a href="index.html" class="back-btn">⬅ Go Back</a>
+
+  <script>
+    const sciButtons = ["sin","cos","tan","sqrt","log","^","(",")","7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+","C"];
+    const sciGrid = document.getElementById('sciGrid');
+    const sciDisplay = document.getElementById('sciDisplay');
+    let sciInput = "";
+
+    sciButtons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.textContent = b;
+      btn.onclick = () => {
+        if (b === "=") {
+          try {
+            let expr = sciInput.replace(/\^/g, "**")
+                               .replace(/sin/g, "Math.sin")
+                               .replace(/cos/g, "Math.cos")
+                               .replace(/tan/g, "Math.tan")
+                               .replace(/sqrt/g, "Math.sqrt")
+                               .replace(/log/g, "Math.log10");
+            sciInput = eval(expr).toString();
+          } catch { sciInput = "Error"; }
+        } else if (b === "C") {
+          sciInput = "";
+        } else {
+          sciInput += b;
+        }
+        sciDisplay.value = sciInput;
+      };
+      sciGrid.appendChild(btn);
+    });
+  </script>
+
+</body>
+</html>

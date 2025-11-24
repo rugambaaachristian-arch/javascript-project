@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <style>
+    body { font-family: "Poppins", sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; background:#111; color:white; }
+    input.calc-display{ width:350px; padding:10px; margin-bottom:10px; font-size:18px; text-align:right; border:none; border-radius:6px;}
+    .grid{display:grid; grid-template-columns:repeat(6,1fr); gap:5px;}
+    .grid button{ padding:10px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; background:#00eaff; color:black; transition:0.3s; }
+    .grid button:hover{ background:#0088ff; color:white; }
+    a.back{ color:#00eaff; margin-top:20px; text-decoration:none; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h1>Scientific Calculator</h1>
+  <input type="text" id="sciDisplay" class="calc-display" readonly>
+  <div class="grid" id="sciGrid"></div>
+  <a href="index.html" class="back">⬅ Back to Home</a>
+
+  <script>
+    const sciButtons=["sin","cos","tan","sqrt","log","^","(",")","7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"];
+    const sciGrid=document.getElementById('sciGrid');
+    const sciDisplay=document.getElementById('sciDisplay');
+    let sciInput="";
+    sciButtons.forEach(b=>{
+      const btn=document.createElement('button');
+      btn.textContent=b;
+      btn.onclick=()=>{
+        if(b==="="){
+          try{
+            let expr=sciInput.replace(/\^/g,"**")
+                             .replace(/sin/g,"Math.sin")
+                             .replace(/cos/g,"Math.cos")
+                             .replace(/tan/g,"Math.tan")
+                             .replace(/sqrt/g,"Math.sqrt")
+                             .replace(/log/g,"Math.log10");
+            sciInput=eval(expr).toString();
+          }catch{ sciInput="Error"; }
+        } else { sciInput+=b; }
+        sciDisplay.value=sciInput;
+      };
+      sciGrid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
